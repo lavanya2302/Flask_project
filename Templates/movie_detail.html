@@ -1,0 +1,57 @@
+<!-- templates/movie_detail.html -->
+{% extends 'base.html' %}
+{% block content %}
+  <!-- Your entire container code here -->
+  <section class="bg-dark text-light">
+    <!-- Movie Section -->
+    <div class="container py-5">
+      <div class="row g-4 align-items-center">
+        <!-- Movie Poster -->
+        <div class="col-md-4 col-sm-12 text-center">
+          <img src="{{ url_for('static', filename='images/' + movie.image) }}" 
+              alt="{{ movie.title }}" 
+              class="img-fluid rounded-3 shadow-lg">
+          <p class="mt-2 text-muted small">In cinemas</p>
+        </div>
+
+        <!-- Movie Info -->
+        <div class="col-md-8 col-sm-12">
+          <h2 class="fw-bold mb-3">{{ movie.title }}</h2>
+
+          <!-- Rating -->
+          <div class="d-flex align-items-center mb-3">
+            <div class="bg-dark border rounded px-3 py-2 d-flex align-items-center">
+              <i class="bi bi-star-fill text-danger me-2"></i>
+              <span class="fw-semibold text-white">{{ movie.rating }}/10</span>
+              <span class="text-muted ms-2">(16.9K+ Votes)</span>
+            </div>
+          
+          </div>
+
+          <!-- Tags -->
+          <div class="mb-3">
+            <span class="badge bg-secondary me-2">2D</span>
+            <span class="badge bg-secondary">{{ movie.language }}</span>
+          </div>
+
+          <!-- Other Info -->
+          <p class="mb-4">
+            <span class="text-white">{{ movie.duration }}</span> 2h 16m • 
+            <span class="text-white">{{ movie.genre }}</span> • 
+            <span class="text-white">{{ movie.certification }}</span> 
+            <span class="text-white">{{ movie.release_date }}</span>
+          </p>
+
+          <!-- Book Button -->
+        <a href="/showtimes" class="btn btn-danger btn-lg fw-semibold">Book Tickets</a>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+
+
+
+  
+
+ 

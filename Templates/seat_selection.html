@@ -1,0 +1,46 @@
+<!-- templates/seat_selection.html -->
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5">
+  <h2 class="mb-4 text-center fw-bold">Select Your Seats</h2>
+
+  <!-- Seat Grid -->
+  <div class="d-flex flex-wrap justify-content-center gap-3">
+    {% for seat in seats %}
+      <button class="btn seat-btn {% if seat.status == 'booked' %}disabled btn-secondary{% else %}btn-outline-success{% endif %}" 
+              data-seat="{{ seat.seat_number }}">
+        {{ seat.seat_number }}
+      </button>
+    {% endfor %}
+  </div>
+
+  <!-- Confirm Button -->
+  <div class="text-center mt-4">
+    <form method="POST" action="/book_seats">
+      <input type="hidden" name="selected_seats" id="selectedSeatsInput">
+      <input type="hidden" name="show_id" value="{{ show_id }}">
+      <button type="submit" class="btn btn-danger btn-lg fw-semibold">Confirm Booking</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  const selectedSeats = [];
+  document.querySelectorAll('.seat-btn').forEach(btn => {
+    btn.addEventListener('click', function () {
+      const seat = this.dataset.seat;
+      if (this.classList.contains('btn-outline-success')) {
+        this.classList.remove('btn-outline-success');
+        this.classList.add('btn-danger');
+        selectedSeats.push(seat);
+      } else {
+        this.classList.remove('btn-danger');
+        this.classList.add('btn-outline-success');
+        const index = selectedSeats.indexOf(seat);
+        if (index > -1) selectedSeats.splice(index, 1);
+      }
+      document.getElementById('selectedSeatsInput').value = selectedSeats.join(',');
+    });
+  });
+</script>
+{% endblock %}

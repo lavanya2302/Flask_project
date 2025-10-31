@@ -1,0 +1,40 @@
+<!-- templates/movies.html -->
+{% extends 'base.html' %}
+{% block content %}
+  <!-- Your entire container code here -->
+  <div class="container mt-5">
+    
+    <!-- Header Row -->
+    <div class="row align-items-center mb-4">
+      <div class="col-12 col-md-8 mb-2 mb-md-0">
+        <h2 class="mb-0">All Movies</h2>
+      </div>
+      <div class="col-12 col-md-4 text-md-end">
+        <a href="/" class="btn btn-outline-secondary mb-4" aria-label="Go back to homepage">
+          <i class="bi bi-arrow-left"></i> Back To Home
+        </a>
+      </div>
+    </div>
+
+    <!-- Movie Cards -->
+    <div class="row">
+      {% for movie in all_movies %}
+        <div class="col-sm-6 col-md-4 col-lg-3 mb-4 px-2">
+          <div class="card h-100 border-0 shadow-sm rounded-3 overflow-hidden">
+            <a href="{{ url_for('movie_detail', title=movie.title) }}" class="text-decoration-none">
+              <img src="{{ url_for('static', filename='images/' + movie.image) }}" class="img-fluid movie-poster rounded-3" alt="{{ movie.title }}" />
+            </a>
+            <div class="card-body">
+              <h5 class="card-title">{{ movie.title }}</h5>
+              <p class="card-text text-muted small">{{ movie.genre }} | ⭐ {{ movie.rating }} | {{ movie.language }}</p>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+
+  </div>
+
+{% endblock %}
+
